@@ -269,3 +269,5 @@ a:hover { color: var(--orange-light); }
 .steps h3 span { color: var(--orange); }
 .video-wrap { border-color: #000; }
 .quote .btn:hover { box-shadow: 6px 6px 0 var(--ink); }
+.more { display: flex; justify-content: center; margin-top: 40px; }
+.more [hidden] { display: none; }

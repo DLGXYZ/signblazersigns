@@ -30,10 +30,23 @@
   // Gallery filter
   var buttons = document.querySelectorAll('[data-filter]');
   var items = document.querySelectorAll('.board li');
-  function filter(tag) {
+  var more = document.querySelector('[data-more]');
+  var PAGE = 16;
+  var currentTag = 'all';
+  function filter(tag, all) {
+    currentTag = tag;
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === tag)); });
-    items.forEach(function (li) { li.hidden = !(tag === 'all' || li.dataset.tag === tag); });
+    var shown = 0, matching = 0;
+    items.forEach(function (li) {
+      var match = tag === 'all' || li.dataset.tag === tag;
+      if (match) matching++;
+      li.hidden = !match || (!all && shown >= PAGE);
+      if (!li.hidden) shown++;
+    });
+    if (more) more.hidden = shown >= matching;
   }
+  if (more) more.addEventListener('click', function () { filter(currentTag, true); });
+  filter('all');
   buttons.forEach(function (b) { b.addEventListener('click', function () { filter(b.dataset.filter); }); });
   document.querySelectorAll('[data-filter-link]').forEach(function (a) {
     a.addEventListener('click', function () { filter(a.dataset.filterLink); });
